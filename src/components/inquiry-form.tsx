@@ -25,16 +25,16 @@ export function InquiryForm({
   if (state.status === "success") {
     return (
       <div ref={statusRef} tabIndex={-1} role="status" className="flex flex-col items-start gap-5 py-6 outline-none">
-        <span className="grid h-14 w-14 place-items-center rounded-full bg-gold-500/15 text-gold-700">
+        <span className="grid h-14 w-14 place-items-center rounded-full bg-brand-500/15 text-brand-700">
           <Check className="h-7 w-7" />
         </span>
-        <h3 className="font-serif text-3xl text-forest-900">Inquiry received</h3>
+        <h3 className="font-serif text-3xl text-ink-900">Inquiry received</h3>
         <p className="max-w-md leading-relaxed text-stone-text">
           {state.message ?? "Thank you. Our team will respond within one business day."}
         </p>
         <p className="text-sm text-stone-text">
           Urgent? Message us on{" "}
-          <a className="font-semibold text-gold-700 underline-offset-4 hover:underline" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+          <a className="font-semibold text-brand-700 underline-offset-4 hover:underline" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
             WhatsApp
           </a>
           .

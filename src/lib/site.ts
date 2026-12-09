@@ -61,6 +61,9 @@ export type PracticeArea = {
   services: string[];
   clients: string[];
   icon: "pill" | "leaf" | "flask" | "drop" | "scale";
+  /** Signature gradient (Tailwind classes) and glow colour for this area. */
+  accent: string;
+  glow: string;
 };
 
 export const practiceAreas: PracticeArea[] = [
@@ -83,6 +86,8 @@ export const practiceAreas: PracticeArea[] = [
     ],
     clients: ["Manufacturers", "Importers & exporters", "Distributors", "Contract manufacturers"],
     icon: "pill",
+    accent: "from-violet-500 via-indigo-500 to-blue-500",
+    glow: "#7c4dff",
   },
   {
     slug: "nutraceuticals",
@@ -103,6 +108,8 @@ export const practiceAreas: PracticeArea[] = [
     ],
     clients: ["Supplement brands", "Functional food producers", "Importers", "New market entrants"],
     icon: "drop",
+    accent: "from-amber-400 via-orange-500 to-rose-500",
+    glow: "#f97316",
   },
   {
     slug: "herbal",
@@ -123,6 +130,8 @@ export const practiceAreas: PracticeArea[] = [
     ],
     clients: ["Herbal manufacturers", "Tibb & Unani producers", "Exporters", "Distributors"],
     icon: "leaf",
+    accent: "from-emerald-400 via-teal-500 to-cyan-500",
+    glow: "#14b8a6",
   },
   {
     slug: "homeopathic",
@@ -143,6 +152,8 @@ export const practiceAreas: PracticeArea[] = [
     ],
     clients: ["Homeopathic manufacturers", "Clinics", "Practitioners", "Pharmacies"],
     icon: "flask",
+    accent: "from-sky-400 via-blue-500 to-indigo-500",
+    glow: "#3b82f6",
   },
   {
     slug: "drap",
@@ -163,6 +174,8 @@ export const practiceAreas: PracticeArea[] = [
     ],
     clients: ["Registration holders", "Applicants", "Licensees facing enforcement", "Appellants"],
     icon: "scale",
+    accent: "from-fuchsia-500 via-pink-500 to-rose-500",
+    glow: "#ec4899",
   },
 ];
 
@@ -172,6 +185,7 @@ export type TeamMember = {
   role: string;
   focus: string;
   photo?: string;
+  accent: string;
   bio: string[];
   expertise: string[];
 };
@@ -179,6 +193,7 @@ export type TeamMember = {
 export const team: TeamMember[] = [
   {
     slug: "shaheen-shah",
+    accent: "from-violet-500 to-fuchsia-500",
     name: "Shahin Shah",
     role: "Advocate High Court",
     focus: "Founder · Former Drug Court Prosecutor",
@@ -197,6 +212,7 @@ export const team: TeamMember[] = [
   },
   {
     slug: "amna-raza",
+    accent: "from-fuchsia-500 via-pink-500 to-orange-400",
     name: "Amna Raza",
     role: "Senior Associate",
     focus: "DRAP & Regulatory Affairs",
@@ -208,6 +224,7 @@ export const team: TeamMember[] = [
   },
   {
     slug: "hassan-malik",
+    accent: "from-indigo-500 via-blue-500 to-cyan-400",
     name: "Hassan Malik",
     role: "Associate",
     focus: "Drug Court Litigation",
@@ -219,6 +236,7 @@ export const team: TeamMember[] = [
   },
   {
     slug: "sara-khawaja",
+    accent: "from-emerald-400 via-teal-500 to-sky-500",
     name: "Sara Khawaja",
     role: "Legal Advisor",
     focus: "Compliance & Licensing",

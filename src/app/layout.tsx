@@ -12,9 +12,10 @@ import { Footer } from "@/components/footer";
 import { RevealRoot } from "@/components/reveal";
 import { WhatsAppFloat } from "@/components/ui";
 import { firm, fullAddress, practiceAreas } from "@/lib/site";
+import { siteUrl } from "@/lib/site-url";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(firm.url),
+  metadataBase: new URL(siteUrl),
   title: {
     default: `${firm.name} | Pharmaceutical & Regulatory Lawyers in Pakistan`,
     template: `%s | ${firm.name}`,
@@ -35,15 +36,19 @@ export const metadata: Metadata = {
     type: "website",
     siteName: firm.name,
     locale: "en_PK",
-    url: firm.url,
-    title: `${firm.name} — Pharmaceutical & Regulatory Law`,
+    url: "/",
+    title: `${firm.name} | Pharmaceutical & Regulatory Lawyers in Pakistan`,
     description: firm.description,
   },
-  twitter: { card: "summary_large_image" },
+  twitter: {
+    card: "summary_large_image",
+    title: `${firm.name} | Pharmaceutical & Regulatory Lawyers in Pakistan`,
+    description: firm.description,
+  },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0f3d2e",
+  themeColor: "#6a35f0",
 };
 
 const jsonLd = {
@@ -55,7 +60,7 @@ const jsonLd = {
   foundingDate: String(firm.founded),
   email: firm.email,
   telephone: firm.whatsapp.replace(/\s/g, ""),
-  image: `${firm.url}/team/shaheen-shah.jpg`,
+  image: `${siteUrl}/team/shaheen-shah.jpg`,
   address: {
     "@type": "PostalAddress",
     streetAddress: `${firm.address.line1}, ${firm.address.line2}`,
@@ -79,9 +84,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="h-full">
       <body className="flex min-h-full flex-col">
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-gold-500 focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-forest-950">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-brand-500 focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-ink-950">
           Skip to content
         </a>
+        <div className="scroll-progress" aria-hidden="true" />
         <Header />
         <main id="main" className="flex-1">{children}</main>
         <Footer />
