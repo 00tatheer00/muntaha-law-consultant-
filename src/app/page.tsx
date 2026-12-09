@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { firm, forums, practiceAreas, process, sectors, team, whatsappLink } from "@/lib/site";
 import { ArrowRight, ArrowUpRight, Gavel, Landmark, Quote, Shield, WhatsApp, practiceIcon } from "@/components/icons";
-import { CtaBand, FaqList, Monogram, SectionHeading } from "@/components/ui";
+import { SwipeHint, CtaBand, FaqList, Monogram, SectionHeading } from "@/components/ui";
 import { Aurora, GradientRing, RiseWords, delay } from "@/components/motion";
 import { CountUp } from "@/components/count-up";
 
@@ -23,7 +23,7 @@ export default function Home() {
         <Aurora soft />
         <div className="hairline-grid-light pointer-events-none absolute inset-0" />
 
-        <div className="container-x relative grid items-center gap-16 pb-14 pt-36 lg:grid-cols-12 lg:gap-12 lg:pb-20 lg:pt-44">
+        <div className="container-x relative grid items-center gap-16 pb-12 pt-28 sm:pt-36 lg:grid-cols-12 lg:gap-12 lg:pb-20 lg:pt-44">
           <div className="lg:col-span-7">
             <p className="inline-flex animate-fade-in items-center gap-3 rounded-full border border-brand-500/20 bg-white/70 py-1.5 pl-2 pr-4 text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-brand-700 shadow-sm backdrop-blur">
               <span className="relative grid h-5 w-5 place-items-center">
@@ -113,7 +113,7 @@ export default function Home() {
       </section>
 
       {/* ───────────── Practice areas ───────────── */}
-      <section className="py-24 sm:py-32">
+      <section className="py-16 sm:py-24 lg:py-32">
         <div className="container-x">
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <SectionHeading eyebrow="Practice Areas" title={<>Focused counsel across <em className="text-gradient font-normal">regulated</em> sectors</>} />
@@ -122,7 +122,8 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <SwipeHint />
+          <div className="rail mt-4 grid gap-6 md:mt-16 md:grid-cols-2 lg:grid-cols-3">
             {practiceAreas.map((p, i) => {
               const Icon = practiceIcon[p.icon];
               return (
@@ -131,7 +132,7 @@ export default function Home() {
                   href={`/practice-areas/${p.slug}`}
                   data-reveal
                   style={delay(i * 80)}
-                  className="card lift group relative flex flex-col overflow-hidden p-8 sm:p-10"
+                  className="card lift group relative flex flex-col overflow-hidden p-7 sm:p-10"
                 >
                   <span className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${p.accent}`} />
                   <span className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full opacity-0 blur-3xl transition duration-700 group-hover:opacity-40" style={{ background: p.glow }} />
@@ -165,7 +166,7 @@ export default function Home() {
       </section>
 
       {/* ───────────── Founder ───────────── */}
-      <section className="relative overflow-hidden bg-lilac py-24 sm:py-32">
+      <section className="relative overflow-hidden bg-lilac py-16 sm:py-24 lg:py-32">
         <div className="pointer-events-none absolute -left-40 top-20 h-[30rem] w-[30rem] rounded-full bg-fuchsia-300/25 blur-3xl" />
         <div className="container-x relative grid items-center gap-16 lg:grid-cols-12">
           <div className="relative mx-auto w-full max-w-md lg:col-span-5" data-reveal="left">
@@ -211,12 +212,13 @@ export default function Home() {
       </section>
 
       {/* ───────────── Approach ───────────── */}
-      <section className="relative overflow-hidden bg-ink-950 py-24 text-white sm:py-32">
+      <section className="relative overflow-hidden bg-ink-950 py-16 text-white sm:py-24 lg:py-32">
         <Aurora />
         <div className="hairline-grid pointer-events-none absolute inset-0" />
         <div className="container-x relative">
           <SectionHeading tone="light" eyebrow="How we work" title={<>A practice built on depth, <em className="text-gradient-cool font-normal">not breadth</em></>} intro="Measured expertise, institutional knowledge, and a record of advocacy before Pakistan's most consequential regulatory bodies." />
-          <ol className="relative mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          <SwipeHint light />
+          <ol className="rail relative mt-4 grid gap-5 md:mt-16 md:grid-cols-2 lg:grid-cols-4">
             <span className="absolute left-0 right-0 top-[3.25rem] hidden h-px bg-gradient-to-r from-violet-400 via-pink-400 to-amber-300 opacity-50 lg:block" aria-hidden="true" />
             {process.map((s, i) => (
               <li key={s.step} data-reveal style={delay(i * 120)} className="group relative rounded-3xl border border-white/10 bg-white/[0.04] p-8 backdrop-blur-sm transition duration-500 hover:-translate-y-1.5 hover:border-white/25 hover:bg-white/[0.08]">
@@ -230,7 +232,7 @@ export default function Home() {
       </section>
 
       {/* ───────────── Sectors ───────────── */}
-      <section className="py-24 sm:py-32">
+      <section className="py-16 sm:py-24 lg:py-32">
         <div className="container-x grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-32">
@@ -241,7 +243,9 @@ export default function Home() {
               </div>
             </div>
           </div>
-          <ul className="grid gap-5 sm:grid-cols-2 lg:col-span-8">
+          <div className="lg:col-span-8">
+          <SwipeHint />
+          <ul className="rail grid gap-5 md:grid-cols-2">
             {sectors.map((s, i) => (
               <li key={s.title} data-reveal="zoom" style={delay(i * 70)} className="card lift group relative overflow-hidden p-8">
                 <span className={`absolute -right-10 -top-10 h-32 w-32 rounded-full bg-gradient-to-br opacity-15 transition duration-700 group-hover:scale-150 group-hover:opacity-25 ${sectorColors[i]}`} />
@@ -251,11 +255,12 @@ export default function Home() {
               </li>
             ))}
           </ul>
+          </div>
         </div>
       </section>
 
       {/* ───────────── Team ───────────── */}
-      <section className="relative overflow-hidden bg-lilac py-24 sm:py-32">
+      <section className="relative overflow-hidden bg-lilac py-16 sm:py-24 lg:py-32">
         <div className="pointer-events-none absolute -right-40 top-0 h-[30rem] w-[30rem] rounded-full bg-violet-300/30 blur-3xl" />
         <div className="container-x relative">
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
@@ -264,12 +269,12 @@ export default function Home() {
               Meet the team <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
-          <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 sm:mt-16 sm:gap-6 lg:grid-cols-4">
             {team.map((m, i) => (
               <Link key={m.slug} href={`/team/${m.slug}`} data-reveal style={delay(i * 90)} className="group">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-3xl shadow-[0_24px_50px_-30px_rgba(60,40,160,0.5)]">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-2xl shadow sm:rounded-3xl-[0_24px_50px_-30px_rgba(60,40,160,0.5)]">
                   {m.photo ? (
-                    <Image src={m.photo} alt={`${m.name}, ${m.role}`} fill sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 90vw" className="object-cover object-top transition duration-700 group-hover:scale-[1.06]" />
+                    <Image src={m.photo} alt={`${m.name}, ${m.role}`} fill sizes="(min-width: 1024px) 22vw, 45vw" className="object-cover object-top transition duration-700 group-hover:scale-[1.06]" />
                   ) : (
                     <Monogram name={m.name} accent={m.accent} className="h-full w-full transition duration-700 group-hover:scale-[1.06]" />
                   )}
@@ -278,9 +283,9 @@ export default function Home() {
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </div>
-                <h3 className="mt-6 font-serif text-2xl text-ink-900 transition group-hover:text-brand-700">{m.name}</h3>
-                <p className="mt-1 text-sm text-ink-700">{m.role}</p>
-                <p className={`mt-2 inline-block bg-gradient-to-r bg-clip-text text-[0.66rem] font-bold uppercase tracking-[0.18em] text-transparent ${m.accent}`}>{m.focus}</p>
+                <h3 className="mt-4 font-serif text-xl text-ink-900 transition group-hover:text-brand-700 sm:mt-6 sm:text-2xl">{m.name}</h3>
+                <p className="mt-1 text-[0.8rem] text-ink-700 sm:text-sm">{m.role}</p>
+                <p className={`mt-2 inline-block bg-gradient-to-r bg-clip-text text-[0.6rem] font-bold uppercase tracking-[0.14em] text-transparent sm:text-[0.66rem] sm:tracking-[0.18em] ${m.accent}`}>{m.focus}</p>
               </Link>
             ))}
           </div>
@@ -288,7 +293,7 @@ export default function Home() {
       </section>
 
       {/* ───────────── FAQ ───────────── */}
-      <section className="py-24 sm:py-32">
+      <section className="py-16 sm:py-24 lg:py-32">
         <div className="container-x grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-32">

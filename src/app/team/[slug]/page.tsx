@@ -37,7 +37,7 @@ export default async function TeamMemberPage({ params }: PageProps<"/team/[slug]
         ]}
       />
 
-      <section className="py-20 sm:py-28">
+      <section className="py-14 sm:py-28">
         <div className="container-x grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <div className="space-y-6 lg:sticky lg:top-32">
@@ -80,7 +80,7 @@ export default async function TeamMemberPage({ params }: PageProps<"/team/[slug]
         </div>
       </section>
 
-      <section className="bg-lilac py-20 sm:py-24">
+      <section className="bg-lilac py-14 sm:py-24">
         <div className="container-x">
           <p className="eyebrow" data-reveal>Other team members</p>
           <div className="mt-10 grid gap-5 sm:grid-cols-3">

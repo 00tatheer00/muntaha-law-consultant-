@@ -30,7 +30,7 @@ export default function PracticeAreasPage() {
         </nav>
       </PageHero>
 
-      <section className="py-20 sm:py-28">
+      <section className="py-14 sm:py-28">
         <div className="container-x space-y-6">
           {practiceAreas.map((p) => {
             const Icon = practiceIcon[p.icon];

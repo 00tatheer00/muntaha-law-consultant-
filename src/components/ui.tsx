@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { faqs as defaultFaqs, firm, whatsappLink } from "@/lib/site";
-import { ArrowRight, Plus, WhatsApp } from "./icons";
+import { ArrowRight, Phone, Plus, WhatsApp } from "./icons";
 import { Aurora } from "./motion";
 
 export function SectionHeading({
@@ -44,18 +44,18 @@ export function PageHero({
   children?: ReactNode;
 }) {
   return (
-    <section className="glow-paper relative overflow-hidden pb-20 pt-40 sm:pb-24 lg:pt-52">
+    <section className="glow-paper relative overflow-hidden pb-14 pt-32 sm:pb-24 sm:pt-40 lg:pt-52">
       <Aurora soft />
       <div className="hairline-grid-light pointer-events-none absolute inset-0" />
       <Arches className="pointer-events-none absolute -right-24 top-24 hidden h-[30rem] text-brand-400/40 lg:block" />
       <div className="container-x relative">
         {crumbs ? (
-          <nav aria-label="Breadcrumb" className="mb-9 flex animate-fade-in flex-wrap items-center gap-2 text-[0.7rem] font-medium uppercase tracking-[0.18em] text-ink-900/50">
-            <Link href="/" className="transition hover:text-brand-700">Home</Link>
+          <nav aria-label="Breadcrumb" className="mb-7 flex animate-fade-in flex-wrap items-center gap-x-2 text-[0.7rem] sm:mb-9 font-medium uppercase tracking-[0.18em] text-ink-900/50">
+            <Link href="/" className="py-2 transition hover:text-brand-700">Home</Link>
             {crumbs.map((c) => (
               <span key={c.href} className="flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-br from-brand-500 to-fuchsia-500" />
-                <Link href={c.href} className="transition hover:text-brand-700">{c.label}</Link>
+                <Link href={c.href} className="py-2 transition hover:text-brand-700">{c.label}</Link>
               </span>
             ))}
           </nav>
@@ -148,15 +148,52 @@ export function Monogram({ name, accent = "from-brand-500 to-fuchsia-500", class
 
 export function WhatsAppFloat() {
   return (
-    <a
-      href={whatsappLink("Hello, I would like to discuss a legal matter.")}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`Chat on WhatsApp: ${firm.whatsapp}`}
-      className="group fixed bottom-5 right-5 z-40 flex items-center gap-3 rounded-full bg-gradient-to-br from-emerald-400 to-green-600 p-3.5 text-white shadow-[0_15px_40px_-10px_rgba(16,185,129,0.8)] transition hover:-translate-y-0.5 hover:bg-[#1c9a51] sm:bottom-7 sm:right-7"
-    >
-      <WhatsApp className="h-6 w-6" />
-      <span className="hidden pr-1.5 text-sm font-semibold sm:group-hover:inline">Chat with us</span>
-    </a>
+    <>
+      {/* Tablet & desktop: floating bubble */}
+      <a
+        href={whatsappLink("Hello, I would like to discuss a legal matter.")}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Chat on WhatsApp: ${firm.whatsapp}`}
+        className="group fixed bottom-7 right-7 z-40 hidden items-center gap-3 rounded-full bg-gradient-to-br from-emerald-400 to-green-600 p-3.5 text-white shadow-[0_15px_40px_-10px_rgba(16,185,129,0.8)] transition hover:-translate-y-0.5 sm:flex"
+      >
+        <WhatsApp className="h-6 w-6" />
+        <span className="hidden pr-1.5 text-sm font-semibold sm:group-hover:inline">Chat with us</span>
+      </a>
+
+      {/* Phones: thumb-friendly action bar */}
+      <nav
+        aria-label="Quick contact"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-ink-900/10 bg-white/90 px-3 pt-2 shadow-[0_-12px_30px_-18px_rgba(40,20,120,0.45)] backdrop-blur-xl sm:hidden"
+        style={{ paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))" }}
+      >
+        <div className="grid grid-cols-[auto_auto_1fr] gap-2">
+          <a href={`tel:+${firm.whatsappE164}`} aria-label={`Call ${firm.whatsapp}`} className="grid h-12 w-12 place-items-center rounded-2xl bg-lilac text-brand-700 ring-1 ring-brand-200 active:scale-95">
+            <Phone className="h-5 w-5" />
+          </a>
+          <a
+            href={whatsappLink("Hello, I would like to discuss a legal matter.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat on WhatsApp"
+            className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-emerald-400 to-green-600 text-white shadow-lg shadow-emerald-500/30 active:scale-95"
+          >
+            <WhatsApp className="h-5 w-5" />
+          </a>
+          <Link href="/contact" className="btn-primary h-12 w-full justify-center px-4! text-[0.72rem] active:scale-[0.98]">
+            Book a consultation <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </nav>
+    </>
+  );
+}
+
+/** Small "swipe" cue shown above card rails on phones. */
+export function SwipeHint({ light = false }: { light?: boolean }) {
+  return (
+    <p aria-hidden="true" className={`swipe-hint mt-8 flex items-center justify-end gap-2 text-[0.66rem] font-semibold uppercase tracking-[0.2em] ${light ? "text-white/50" : "text-ink-900/40"}`}>
+      Swipe <ArrowRight className="h-3.5 w-3.5 animate-pulse" />
+    </p>
   );
 }

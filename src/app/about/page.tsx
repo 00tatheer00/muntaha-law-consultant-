@@ -37,11 +37,11 @@ export default function AboutPage() {
       />
 
       {/* Founder */}
-      <section className="py-24 sm:py-32">
+      <section className="py-16 sm:py-24 lg:py-32">
         <div className="container-x grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-5" data-reveal>
             <div className="relative lg:sticky lg:top-32">
-              <div className="arch absolute -inset-3 -translate-x-4 translate-y-4 border border-brand-500/50" />
+              <div className="arch absolute -inset-3 hidden -translate-x-4 translate-y-4 border border-brand-500/50 sm:block" />
               <div className="arch relative aspect-[4/5] overflow-hidden">
                 <Image src="/team/shaheen-shah.jpg" alt={`${firm.principal}, ${firm.principalTitle}`} fill priority sizes="(min-width: 1024px) 38vw, 90vw" className="object-cover object-top" />
               </div>
@@ -78,7 +78,7 @@ export default function AboutPage() {
       </section>
 
       {/* Journey */}
-      <section className="bg-lilac py-24 sm:py-32">
+      <section className="bg-lilac py-16 sm:py-24 lg:py-32">
         <div className="container-x">
           <SectionHeading eyebrow="Our Story" title={<>From the prosecution bench to <em className="text-brand-700">your defence</em></>} align="center" />
           <ol className="relative mx-auto mt-16 max-w-4xl">
@@ -96,7 +96,7 @@ export default function AboutPage() {
       </section>
 
       {/* Values */}
-      <section className="py-24 sm:py-32">
+      <section className="py-16 sm:py-24 lg:py-32">
         <div className="container-x">
           <SectionHeading eyebrow="What defines us" title={<>Institutional authority. Regulatory precision. <em className="text-brand-700">Client advocacy.</em></>} />
           <div className="mt-16 grid gap-6 md:grid-cols-3">
@@ -112,7 +112,7 @@ export default function AboutPage() {
       </section>
 
       {/* Forums */}
-      <section className="relative overflow-hidden bg-ink-950 py-24 text-white sm:py-28">
+      <section className="relative overflow-hidden bg-ink-950 py-16 text-white sm:py-28">
         <Aurora />
         <div className="hairline-grid pointer-events-none absolute inset-0" />
         <div className="container-x relative grid gap-14 lg:grid-cols-2 lg:items-center">

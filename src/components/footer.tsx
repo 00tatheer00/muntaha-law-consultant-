@@ -11,8 +11,8 @@ export function Footer() {
       <Aurora soft className="opacity-60" />
       <div className="hairline-grid pointer-events-none absolute inset-0 opacity-40" />
       <div className="container-x relative">
-        <div className="grid gap-14 border-b border-white/10 py-20 lg:grid-cols-12">
-          <div className="lg:col-span-4">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 border-b border-white/10 py-14 sm:py-20 lg:grid-cols-12 lg:gap-14">
+          <div className="col-span-2 lg:col-span-4">
             <Logo />
             <p className="mt-7 max-w-sm text-[0.95rem] leading-relaxed text-white/60">
               Focused legal counsel for Pakistan&apos;s pharmaceutical, nutraceutical, herbal and homeopathic industries since {firm.founded}.
@@ -32,25 +32,25 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="lg:col-span-2">
+          <div className="col-span-1 lg:col-span-2">
             <h3 className="text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-brand-300">Firm</h3>
-            <ul className="mt-6 space-y-3.5 text-[0.92rem]">
+            <ul className="mt-4 space-y-1 text-[0.92rem] sm:mt-6 sm:space-y-1.5">
               {nav.map((n) => (
-                <li key={n.href}><Link href={n.href} className="transition hover:text-brand-300">{n.label}</Link></li>
+                <li key={n.href}><Link href={n.href} className="inline-block py-1.5 transition hover:text-brand-300">{n.label}</Link></li>
               ))}
             </ul>
           </div>
 
-          <div className="lg:col-span-3">
+          <div className="col-span-1 lg:col-span-3">
             <h3 className="text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-brand-300">Practice Areas</h3>
-            <ul className="mt-6 space-y-3.5 text-[0.92rem]">
+            <ul className="mt-4 space-y-1 text-[0.92rem] sm:mt-6 sm:space-y-1.5">
               {practiceAreas.map((p) => (
-                <li key={p.slug}><Link href={`/practice-areas/${p.slug}`} className="transition hover:text-brand-300">{p.title}</Link></li>
+                <li key={p.slug}><Link href={`/practice-areas/${p.slug}`} className="inline-block py-1.5 transition hover:text-brand-300">{p.title}</Link></li>
               ))}
             </ul>
           </div>
 
-          <div className="lg:col-span-3">
+          <div className="col-span-2 lg:col-span-3">
             <h3 className="text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-brand-300">Office</h3>
             <ul className="mt-6 space-y-4 text-[0.92rem]">
               <li className="flex gap-3">
@@ -76,8 +76,8 @@ export function Footer() {
         <div className="flex flex-col gap-4 py-8 text-[0.78rem] text-white/45 md:flex-row md:items-center md:justify-between">
           <p>© {firm.name}. {firm.principal}, {firm.principalTitle} · {firm.address.city}, {firm.address.country}</p>
           <div className="flex gap-6">
-            <Link href="/disclaimer" className="transition hover:text-brand-300">Legal Disclaimer</Link>
-            <Link href="/privacy" className="transition hover:text-brand-300">Privacy Notice</Link>
+            <Link href="/disclaimer" className="py-2 transition hover:text-brand-300">Legal Disclaimer</Link>
+            <Link href="/privacy" className="py-2 transition hover:text-brand-300">Privacy Notice</Link>
           </div>
         </div>
         <p className="pb-10 text-[0.74rem] leading-relaxed text-white/35">

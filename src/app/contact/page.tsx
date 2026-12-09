@@ -30,7 +30,7 @@ export default function ContactPage() {
         crumbs={[{ href: "/contact", label: "Contact" }]}
       />
 
-      <section className="relative py-20 sm:py-28">
+      <section className="relative py-14 sm:py-28">
         <div className="container-x grid gap-10 lg:grid-cols-12">
           {/* Details */}
           <div className="lg:col-span-5">
@@ -99,7 +99,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="bg-lilac py-24 sm:py-28">
+      <section className="bg-lilac py-16 sm:py-28">
         <div className="container-x grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <SectionHeading eyebrow="Before you contact us" title={<>Common <em className="text-brand-700">questions</em></>} />

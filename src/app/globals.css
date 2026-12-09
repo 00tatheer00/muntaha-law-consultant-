@@ -251,3 +251,29 @@
 
 details > summary { list-style: none; }
 details > summary::-webkit-details-marker { display: none; }
+
+/* ── Mobile: swipeable card rails (grids from md up) ── */
+@media (max-width: 767.98px) {
+  .rail {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    margin-inline: -1.25rem;
+    padding: 0.25rem 1.25rem 1.25rem;
+    scroll-padding-inline: 1.25rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .rail::-webkit-scrollbar { display: none; }
+  .rail > * {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+  }
+  /* Cards off to the side never cross the viewport, so show rail items without the scroll reveal. */
+  .js-reveal .rail > [data-reveal] { opacity: 1; transform: none; }
+}
+@media (min-width: 768px) {
+  .swipe-hint { display: none; }
+}

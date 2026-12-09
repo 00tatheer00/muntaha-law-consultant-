@@ -40,7 +40,7 @@ export default async function PracticeAreaPage({ params }: PageProps<"/practice-
         ]}
       />
 
-      <section className="py-20 sm:py-28">
+      <section className="py-14 sm:py-28">
         <div className="container-x grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <div className="flex items-center gap-4" data-reveal>
@@ -96,7 +96,7 @@ export default async function PracticeAreaPage({ params }: PageProps<"/practice-
         </div>
       </section>
 
-      <section className="bg-lilac py-20 sm:py-24">
+      <section className="bg-lilac py-14 sm:py-24">
         <div className="container-x">
           <p className="eyebrow" data-reveal>Related practice areas</p>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
