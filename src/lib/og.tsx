@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import sharp from "sharp";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { firm } from "@/lib/site";
@@ -6,7 +7,8 @@ import { firm } from "@/lib/site";
 /* Shared renderer for every link-preview image (Open Graph + Twitter). */
 
 export const ogSize = { width: 1200, height: 630 };
-export const ogContentType = "image/png";
+/* JPEG keeps each card well under the ~300 KB that WhatsApp accepts for link previews. */
+export const ogContentType = "image/jpeg";
 
 const fontDir = join(process.cwd(), "node_modules/@fontsource/cormorant-garamond/files");
 const interDir = join(process.cwd(), "node_modules/@fontsource/inter/files");
@@ -78,7 +80,7 @@ export async function renderOg({
     });
   const titleSize = title.length > 46 ? 64 : title.length > 30 ? 74 : 86;
 
-  return new ImageResponse(
+  const png = new ImageResponse(
     (
       <div
         style={{
@@ -292,4 +294,10 @@ export async function renderOg({
       ],
     },
   );
+  const jpg = await sharp(Buffer.from(await png.arrayBuffer()))
+    .jpeg({ quality: 84, mozjpeg: true, chromaSubsampling: "4:4:4" })
+    .toBuffer();
+  return new Response(new Uint8Array(jpg), {
+    headers: { "Content-Type": ogContentType, "Cache-Control": "public, max-age=31536000, immutable" },
+  });
 }
