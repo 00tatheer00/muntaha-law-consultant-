@@ -2,9 +2,45 @@
 
 import { useActionState, useEffect, useRef } from "react";
 import { submitInquiry } from "@/app/actions";
-import { initialInquiryState, inquirySubjects, type InquiryField } from "@/lib/inquiry";
+import { initialInquiryState, inquirySubjects, type InquiryField, type InquiryState } from "@/lib/inquiry";
 import { firm, whatsappLink } from "@/lib/site";
 import { ArrowRight, Check, WhatsApp } from "./icons";
+
+/** On plain file hosting (no server) the inquiry is handed to WhatsApp instead of being stored. */
+const staticSite = process.env.NEXT_PUBLIC_STATIC_SITE === "1";
+
+async function sendViaWhatsApp(_prev: InquiryState, formData: FormData): Promise<InquiryState> {
+  const get = (k: string) => String(formData.get(k) ?? "").trim();
+  const values = { name: get("name"), email: get("email"), phone: get("phone"), subject: get("subject"), message: get("message") };
+  const fieldErrors: InquiryState["fieldErrors"] = {};
+  if (values.name.length < 2) fieldErrors.name = "Please enter your name.";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) fieldErrors.email = "Please enter a valid email address.";
+  if (!values.subject) fieldErrors.subject = "Please choose a practice area.";
+  if (values.message.length < 10) fieldErrors.message = "Please describe your matter in a few words.";
+  if (Object.keys(fieldErrors).length) {
+    return { status: "error", message: "Please correct the highlighted fields.", fieldErrors, values };
+  }
+  const text = [
+    `New inquiry from the website`,
+    `Name: ${values.name}`,
+    `Email: ${values.email}`,
+    values.phone ? `Phone: ${values.phone}` : "",
+    `Practice area: ${values.subject}`,
+    ``,
+    values.message,
+  ]
+    .filter((l, i, a) => l !== "" || a[i - 1] !== "")
+    .join("\n");
+  const url = whatsappLink(text);
+  // A popup blocker may stop the new tab; then go to WhatsApp in this tab instead.
+  const tab = window.open(url, "_blank");
+  if (!tab) window.location.href = url;
+  else tab.opener = null;
+  return {
+    status: "success",
+    message: "WhatsApp has opened with your message ready. Press send there and our team will reply shortly.",
+  };
+}
 
 export function InquiryForm({
   compact = false,
@@ -15,7 +51,7 @@ export function InquiryForm({
   defaultSubject?: string;
   source?: string;
 }) {
-  const [state, action, pending] = useActionState(submitInquiry, initialInquiryState);
+  const [state, action, pending] = useActionState(staticSite ? sendViaWhatsApp : submitInquiry, initialInquiryState);
   const statusRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -106,7 +142,7 @@ export function InquiryForm({
       <div className={`flex flex-col gap-4 pt-1 ${compact ? "" : "sm:flex-row sm:items-center sm:justify-between"}`}>
         <p className="text-xs leading-relaxed text-stone-text">Your inquiry is confidential and read only by the firm.</p>
         <button type="submit" disabled={pending} className={`btn-ink shrink-0 disabled:cursor-wait disabled:opacity-70 ${compact ? "w-full" : ""}`}>
-          {pending ? "Sending…" : compact ? "Send Inquiry" : "Send Message"}
+          {pending ? "Sending…" : staticSite ? "Send via WhatsApp" : compact ? "Send Inquiry" : "Send Message"}
           {!pending ? <ArrowRight className="h-4 w-4" /> : null}
         </button>
       </div>
