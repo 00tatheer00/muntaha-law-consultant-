@@ -1,19 +1,23 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink-950: #08111d;
-  --color-ink-900: #0c1828;
-  --color-ink-800: #122238;
-  --color-ink-700: #1b2f4a;
-  --color-ink-600: #2a4264;
-  --color-ivory: #f8f5ef;
-  --color-parchment: #f1ebe0;
-  --color-sand: #e4dccd;
-  --color-brass-300: #e3cc9c;
-  --color-brass-400: #d2b47b;
-  --color-brass-500: #b8955a;
-  --color-brass-600: #96753f;
-  --color-stone-text: #5b6472;
+  --color-forest-950: #06231a;
+  --color-forest-900: #0b3326;
+  --color-forest-800: #0f3d2e;
+  --color-forest-700: #1a5440;
+  --color-forest-600: #2a6b55;
+  --color-forest-500: #3f8569;
+  --color-sage: #e8efe8;
+  --color-cream: #fbf8f1;
+  --color-parchment: #f5f0e5;
+  --color-sand: #e9e1d0;
+  --color-gold-200: #f4ead3;
+  --color-gold-300: #ecdcb8;
+  --color-gold-400: #dcc28f;
+  --color-gold-500: #c9a96e;
+  --color-gold-600: #a98a4f;
+  --color-gold-700: #86682f;
+  --color-stone-text: #56625b;
 
   --font-serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
   --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -31,15 +35,15 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-ivory font-sans text-ink-900 antialiased;
+    @apply bg-cream font-sans text-forest-900 antialiased;
     font-feature-settings: "ss01", "cv11";
   }
   ::selection {
-    background: var(--color-brass-300);
-    color: var(--color-ink-950);
+    background: var(--color-gold-300);
+    color: var(--color-forest-950);
   }
   :focus-visible {
-    outline: 2px solid var(--color-brass-500);
+    outline: 2px solid var(--color-gold-500);
     outline-offset: 3px;
   }
 }
@@ -48,11 +52,11 @@
     @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
   }
 @utility eyebrow {
-    @apply inline-flex items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-brass-600;
+    @apply inline-flex items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-gold-700;
     &::before { content: ""; height: 1px; width: 2rem; background: currentColor; }
   }
 @utility eyebrow-light {
-    @apply text-brass-400;
+    @apply text-gold-400;
   }
 @utility display {
     @apply font-serif font-medium leading-[1.02] tracking-[-0.01em];
@@ -60,38 +64,61 @@
 @utility btn {
     @apply inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-[0.78rem] font-semibold uppercase tracking-[0.16em] transition duration-300 ease-out;
   }
-@utility btn-brass {
-    @apply btn bg-brass-500 text-ink-950 shadow-[0_10px_30px_-12px_rgba(184,149,90,0.8)] hover:bg-brass-400 hover:shadow-[0_14px_36px_-12px_rgba(184,149,90,0.9)];
+@utility btn-gold {
+    @apply btn bg-gold-500 text-forest-950 shadow-[0_10px_30px_-12px_rgba(201,169,110,0.8)] hover:bg-gold-400 hover:shadow-[0_14px_36px_-12px_rgba(201,169,110,0.9)];
   }
 @utility btn-ghost-light {
-    @apply btn border border-white/20 text-white hover:border-brass-400 hover:text-brass-300;
+    @apply btn border border-white/20 text-white hover:border-gold-400 hover:text-gold-300;
   }
 @utility btn-ink {
-    @apply btn bg-ink-900 text-ivory hover:bg-ink-700;
+    @apply btn bg-forest-800 text-cream shadow-[0_12px_30px_-14px_rgba(15,61,46,0.7)] hover:bg-forest-700;
   }
 @utility btn-outline {
-    @apply btn border border-ink-900/15 text-ink-900 hover:border-brass-500 hover:text-brass-600;
+    @apply btn border border-forest-900/20 text-forest-900 hover:border-forest-800 hover:bg-forest-800 hover:text-cream;
   }
 @utility card {
-    @apply rounded-2xl border border-ink-900/8 bg-white shadow-[0_1px_0_rgba(12,24,40,0.04),0_20px_50px_-30px_rgba(12,24,40,0.25)];
+    @apply rounded-2xl border border-forest-900/8 bg-white shadow-[0_1px_0_rgba(11,46,34,0.04),0_20px_50px_-30px_rgba(11,46,34,0.25)];
   }
 @utility grain {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
   }
 @utility hairline-grid {
     background-image:
-      linear-gradient(to right, rgba(210, 180, 123, 0.07) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(210, 180, 123, 0.07) 1px, transparent 1px);
+      linear-gradient(to right, rgba(201,169,110, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(201,169,110, 0.07) 1px, transparent 1px);
     background-size: 72px 72px;
   }
 @utility field {
-    @apply w-full rounded-xl border border-ink-900/12 bg-white px-4 py-3.5 text-[0.95rem] text-ink-900 transition placeholder:text-ink-900/35 focus:border-brass-500 focus:outline-none focus:ring-4 focus:ring-brass-400/15;
+    @apply w-full rounded-xl border border-forest-900/12 bg-white px-4 py-3.5 text-[0.95rem] text-forest-900 transition placeholder:text-forest-900/35 focus:border-gold-500 focus:outline-none focus:ring-4 focus:ring-gold-400/15;
   }
 @utility label {
-    @apply mb-2 block text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-ink-700;
+    @apply mb-2 block text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-forest-700;
   }
 @utility prose-firm {
     & p { @apply mb-5 text-[1.05rem] leading-[1.85] text-stone-text; }
+  }
+
+@utility arch {
+    border-radius: 999px 999px 1.75rem 1.75rem;
+  }
+@utility hairline-grid-light {
+    background-image:
+      linear-gradient(to right, rgba(15, 61, 46, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 61, 46, 0.05) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(ellipse at 50% 30%, black 30%, transparent 75%);
+  }
+@utility glow-cream {
+    background:
+      radial-gradient(60rem 30rem at 85% -10%, rgba(201, 169, 110, 0.22), transparent 60%),
+      radial-gradient(50rem 30rem at -10% 10%, rgba(63, 133, 105, 0.14), transparent 60%),
+      var(--color-cream);
+  }
+@utility text-gradient-gold {
+    background: linear-gradient(100deg, #86682f 0%, #c9a96e 45%, #86682f 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
 /* Scroll reveal: content is visible by default; only animates once JS opts in. */

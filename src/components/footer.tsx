@@ -5,24 +5,24 @@ import { Clock, LinkedIn, Mail, MapPin, WhatsApp } from "./icons";
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-ink-950 text-ivory/70">
+    <footer className="relative overflow-hidden bg-forest-900 text-cream/70">
       <div className="hairline-grid pointer-events-none absolute inset-0 opacity-40" />
       <div className="container-x relative">
         <div className="grid gap-14 border-b border-white/10 py-20 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Logo />
-            <p className="mt-7 max-w-sm text-[0.95rem] leading-relaxed text-ivory/60">
+            <p className="mt-7 max-w-sm text-[0.95rem] leading-relaxed text-cream/60">
               Focused legal counsel for Pakistan&apos;s pharmaceutical, nutraceutical, herbal and homeopathic industries since {firm.founded}.
             </p>
             <div className="mt-8 flex gap-3">
-              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="grid h-11 w-11 place-items-center rounded-full border border-white/15 transition hover:border-brass-400 hover:text-brass-300">
+              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="grid h-11 w-11 place-items-center rounded-full border border-white/15 transition hover:border-gold-400 hover:text-gold-300">
                 <WhatsApp className="h-4.5 w-4.5" />
               </a>
-              <a href={`mailto:${firm.email}`} aria-label="Email" className="grid h-11 w-11 place-items-center rounded-full border border-white/15 transition hover:border-brass-400 hover:text-brass-300">
+              <a href={`mailto:${firm.email}`} aria-label="Email" className="grid h-11 w-11 place-items-center rounded-full border border-white/15 transition hover:border-gold-400 hover:text-gold-300">
                 <Mail className="h-4.5 w-4.5" />
               </a>
               {firm.linkedin ? (
-                <a href={firm.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="grid h-11 w-11 place-items-center rounded-full border border-white/15 transition hover:border-brass-400 hover:text-brass-300">
+                <a href={firm.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="grid h-11 w-11 place-items-center rounded-full border border-white/15 transition hover:border-gold-400 hover:text-gold-300">
                   <LinkedIn className="h-4 w-4" />
                 </a>
               ) : null}
@@ -30,54 +30,54 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-2">
-            <h3 className="text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-brass-400">Firm</h3>
+            <h3 className="text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-gold-400">Firm</h3>
             <ul className="mt-6 space-y-3.5 text-[0.92rem]">
               {nav.map((n) => (
-                <li key={n.href}><Link href={n.href} className="transition hover:text-brass-300">{n.label}</Link></li>
+                <li key={n.href}><Link href={n.href} className="transition hover:text-gold-300">{n.label}</Link></li>
               ))}
             </ul>
           </div>
 
           <div className="lg:col-span-3">
-            <h3 className="text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-brass-400">Practice Areas</h3>
+            <h3 className="text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-gold-400">Practice Areas</h3>
             <ul className="mt-6 space-y-3.5 text-[0.92rem]">
               {practiceAreas.map((p) => (
-                <li key={p.slug}><Link href={`/practice-areas/${p.slug}`} className="transition hover:text-brass-300">{p.title}</Link></li>
+                <li key={p.slug}><Link href={`/practice-areas/${p.slug}`} className="transition hover:text-gold-300">{p.title}</Link></li>
               ))}
             </ul>
           </div>
 
           <div className="lg:col-span-3">
-            <h3 className="text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-brass-400">Office</h3>
+            <h3 className="text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-gold-400">Office</h3>
             <ul className="mt-6 space-y-4 text-[0.92rem]">
               <li className="flex gap-3">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brass-400" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-400" />
                 <span>{firm.address.line1}<br />{firm.address.line2}<br />{firm.address.city}, {firm.address.country}</span>
               </li>
               <li className="flex gap-3">
-                <WhatsApp className="mt-0.5 h-4 w-4 shrink-0 text-brass-400" />
-                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="transition hover:text-brass-300">{firm.whatsapp}</a>
+                <WhatsApp className="mt-0.5 h-4 w-4 shrink-0 text-gold-400" />
+                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="transition hover:text-gold-300">{firm.whatsapp}</a>
               </li>
               <li className="flex gap-3">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-brass-400" />
-                <a href={`mailto:${firm.email}`} className="break-all transition hover:text-brass-300">{firm.email}</a>
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold-400" />
+                <a href={`mailto:${firm.email}`} className="break-all transition hover:text-gold-300">{firm.email}</a>
               </li>
               <li className="flex gap-3">
-                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-brass-400" />
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-gold-400" />
                 <span>{firm.hours}</span>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 py-8 text-[0.78rem] text-ivory/45 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-4 py-8 text-[0.78rem] text-cream/45 md:flex-row md:items-center md:justify-between">
           <p>© {firm.name}. {firm.principal}, {firm.principalTitle} · {firm.address.city}, {firm.address.country}</p>
           <div className="flex gap-6">
-            <Link href="/disclaimer" className="transition hover:text-brass-300">Legal Disclaimer</Link>
-            <Link href="/privacy" className="transition hover:text-brass-300">Privacy Notice</Link>
+            <Link href="/disclaimer" className="transition hover:text-gold-300">Legal Disclaimer</Link>
+            <Link href="/privacy" className="transition hover:text-gold-300">Privacy Notice</Link>
           </div>
         </div>
-        <p className="pb-10 text-[0.74rem] leading-relaxed text-ivory/35">
+        <p className="pb-10 text-[0.74rem] leading-relaxed text-cream/35">
           The information on this website is for general guidance only and does not constitute legal advice. Contacting the firm does not by itself create a lawyer–client relationship.
         </p>
       </div>

@@ -18,7 +18,7 @@ export default function TeamPage() {
     <>
       <PageHero
         eyebrow="Our Team"
-        title={<>Experienced advocates, <em className="text-brass-300">unified purpose</em></>}
+        title={<>Experienced advocates, <em className="text-gold-300">unified purpose</em></>}
         intro="A focused team of regulatory specialists representing clients before DRAP, Drug Courts and Provincial Quality Control Boards nationwide."
         crumbs={[{ href: "/team", label: "Our Team" }]}
       />
@@ -32,15 +32,15 @@ export default function TeamPage() {
             </div>
             <div className="flex flex-col justify-center p-8 sm:p-12 lg:col-span-7 lg:p-16">
               <p className="eyebrow">Founder</p>
-              <h2 className="display mt-5 text-5xl text-ink-900 sm:text-6xl">{founder.name}</h2>
-              <p className="mt-3 text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-brass-600">{founder.role} · {founder.focus.split("·")[1]?.trim()}</p>
+              <h2 className="display mt-5 text-5xl text-forest-900 sm:text-6xl">{founder.name}</h2>
+              <p className="mt-3 text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-gold-700">{founder.role} · {founder.focus.split("·")[1]?.trim()}</p>
               <p className="mt-8 text-[1.05rem] leading-relaxed text-stone-text">{founder.bio[0]}</p>
               <div className="mt-8 flex flex-wrap gap-2">
                 {founder.expertise.map((e) => (
-                  <span key={e} className="rounded-full bg-parchment px-4 py-2 text-xs font-medium text-ink-700">{e}</span>
+                  <span key={e} className="rounded-full bg-parchment px-4 py-2 text-xs font-medium text-forest-700">{e}</span>
                 ))}
               </div>
-              <span className="mt-10 inline-flex items-center gap-2 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-brass-600">
+              <span className="mt-10 inline-flex items-center gap-2 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-gold-700">
                 Read full profile <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
               </span>
             </div>
@@ -57,11 +57,11 @@ export default function TeamPage() {
                   )}
                 </div>
                 <div className="p-8">
-                  <h2 className="font-serif text-[1.9rem] text-ink-900 transition group-hover:text-brass-600">{m.name}</h2>
-                  <p className="mt-1 text-ink-700">{m.role}</p>
-                  <p className="mt-3 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-brass-600">{m.focus}</p>
+                  <h2 className="font-serif text-[1.9rem] text-forest-900 transition group-hover:text-gold-700">{m.name}</h2>
+                  <p className="mt-1 text-forest-700">{m.role}</p>
+                  <p className="mt-3 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-gold-700">{m.focus}</p>
                   <p className="mt-5 line-clamp-3 text-sm leading-relaxed text-stone-text">{m.bio[0]}</p>
-                  <span className="mt-6 inline-flex items-center gap-2 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-ink-900">
+                  <span className="mt-6 inline-flex items-center gap-2 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-forest-900">
                     Read more <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
                   </span>
                 </div>

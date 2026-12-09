@@ -47,31 +47,31 @@ export default async function PracticeAreaPage({ params }: PageProps<"/practice-
         <div className="container-x grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <div className="flex items-center gap-4" data-reveal>
-              <span className="grid h-14 w-14 place-items-center rounded-full bg-parchment text-brass-600"><Icon className="h-6 w-6" /></span>
+              <span className="grid h-14 w-14 place-items-center rounded-full bg-parchment text-gold-700"><Icon className="h-6 w-6" /></span>
               <p className="eyebrow">Overview</p>
             </div>
-            <p className="mt-8 font-serif text-[1.75rem] leading-snug text-ink-900 sm:text-[2rem]" data-reveal>{p.overview}</p>
+            <p className="mt-8 font-serif text-[1.75rem] leading-snug text-forest-900 sm:text-[2rem]" data-reveal>{p.overview}</p>
 
-            <h2 className="mt-16 font-serif text-3xl text-ink-900" data-reveal>Services &amp; capabilities</h2>
+            <h2 className="mt-16 font-serif text-3xl text-forest-900" data-reveal>Services &amp; capabilities</h2>
             <ul className="mt-8 grid gap-4 sm:grid-cols-2">
               {p.services.map((s, i) => (
-                <li key={s} data-reveal style={{ "--reveal-delay": `${i * 50}ms` } as React.CSSProperties} className="flex gap-4 rounded-2xl border border-ink-900/10 bg-white p-5">
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brass-500/15 text-brass-600"><Check className="h-4 w-4" /></span>
-                  <span className="leading-snug text-ink-800">{s}</span>
+                <li key={s} data-reveal style={{ "--reveal-delay": `${i * 50}ms` } as React.CSSProperties} className="flex gap-4 rounded-2xl border border-forest-900/10 bg-white p-5">
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gold-500/15 text-gold-700"><Check className="h-4 w-4" /></span>
+                  <span className="leading-snug text-forest-800">{s}</span>
                 </li>
               ))}
             </ul>
 
-            <h2 className="mt-16 font-serif text-3xl text-ink-900" data-reveal>Who we advise</h2>
+            <h2 className="mt-16 font-serif text-3xl text-forest-900" data-reveal>Who we advise</h2>
             <div className="mt-6 flex flex-wrap gap-2.5" data-reveal>
               {p.clients.map((c) => (
-                <span key={c} className="rounded-full bg-parchment px-5 py-2.5 text-ink-700">{c}</span>
+                <span key={c} className="rounded-full bg-parchment px-5 py-2.5 text-forest-700">{c}</span>
               ))}
             </div>
 
-            <div className="mt-16 rounded-2xl bg-ink-900 p-8 text-ivory sm:p-10" data-reveal>
+            <div className="mt-16 rounded-2xl bg-forest-800 p-8 text-cream sm:p-10" data-reveal>
               <h2 className="font-serif text-3xl">Why clients choose us</h2>
-              <p className="mt-4 leading-relaxed text-ivory/65">
+              <p className="mt-4 leading-relaxed text-cream/65">
                 Led by {firm.principal}, a former Drug Court prosecutor, our team brings an understanding of enforcement from the inside — and over twenty years of defending and advising clients before DRAP, the Drug Courts and the Provincial Quality Control Boards.
               </p>
             </div>
@@ -81,13 +81,13 @@ export default async function PracticeAreaPage({ params }: PageProps<"/practice-
             <div className="space-y-6 lg:sticky lg:top-32">
               <div className="card p-8 sm:p-9" data-reveal>
                 <p className="eyebrow">Contact us</p>
-                <h2 className="mt-4 font-serif text-3xl text-ink-900">Discuss your matter</h2>
+                <h2 className="mt-4 font-serif text-3xl text-forest-900">Discuss your matter</h2>
                 <p className="mb-7 mt-3 text-sm leading-relaxed text-stone-text">Reach out to our team about your matter. We respond within one business day.</p>
                 <InquiryForm compact defaultSubject={subject} source={`/practice-areas/${p.slug}`} />
               </div>
-              <div className="flex items-center justify-between gap-4 rounded-2xl border border-ink-900/10 p-6" data-reveal>
+              <div className="flex items-center justify-between gap-4 rounded-2xl border border-forest-900/10 p-6" data-reveal>
                 <div className="flex items-center gap-3 text-sm text-stone-text">
-                  <Clock className="h-5 w-5 text-brass-500" /> {firm.hours}
+                  <Clock className="h-5 w-5 text-gold-500" /> {firm.hours}
                 </div>
                 <a href={whatsappLink(`Hello, I have a question about ${p.title}.`)} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#1faa59] text-white">
                   <WhatsApp className="h-5 w-5" />
@@ -105,11 +105,11 @@ export default async function PracticeAreaPage({ params }: PageProps<"/practice-
             {related.map((r) => {
               const RIcon = practiceIcon[r.icon];
               return (
-                <Link key={r.slug} href={`/practice-areas/${r.slug}`} data-reveal className="card group flex flex-col p-7 transition duration-500 hover:-translate-y-1 hover:border-brass-500/40">
-                  <RIcon className="h-6 w-6 text-brass-600" />
-                  <h3 className="mt-6 font-serif text-2xl text-ink-900">{r.title}</h3>
+                <Link key={r.slug} href={`/practice-areas/${r.slug}`} data-reveal className="card group flex flex-col p-7 transition duration-500 hover:-translate-y-1 hover:border-gold-500/40">
+                  <RIcon className="h-6 w-6 text-gold-700" />
+                  <h3 className="mt-6 font-serif text-2xl text-forest-900">{r.title}</h3>
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-stone-text">{r.short}</p>
-                  <ArrowRight className="mt-6 h-4 w-4 text-brass-600 transition group-hover:translate-x-1" />
+                  <ArrowRight className="mt-6 h-4 w-4 text-gold-700 transition group-hover:translate-x-1" />
                 </Link>
               );
             })}

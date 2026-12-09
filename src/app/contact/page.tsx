@@ -23,7 +23,7 @@ export default function ContactPage() {
     <>
       <PageHero
         eyebrow="Contact"
-        title={<>Begin the <em className="text-brass-300">conversation</em></>}
+        title={<>Begin the <em className="text-gold-300">conversation</em></>}
         intro="Confidential inquiries welcomed. Reach us by phone, WhatsApp or email — or send the form below. Our team responds within one business day."
         crumbs={[{ href: "/contact", label: "Contact" }]}
       />
@@ -32,7 +32,7 @@ export default function ContactPage() {
         <div className="container-x grid gap-10 lg:grid-cols-12">
           {/* Details */}
           <div className="lg:col-span-5">
-            <div className="overflow-hidden rounded-[1.75rem] bg-ink-900 text-ivory" data-reveal>
+            <div className="overflow-hidden rounded-[1.75rem] bg-forest-800 text-cream" data-reveal>
               <div className="relative p-8 sm:p-10">
                 <div className="hairline-grid absolute inset-0" />
                 <div className="relative">
@@ -41,24 +41,24 @@ export default function ContactPage() {
                   <ul className="mt-9 space-y-7">
                     {details.map((d) => (
                       <li key={d.label} className="flex gap-4">
-                        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-brass-500/40 text-brass-300">
+                        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-gold-500/40 text-gold-300">
                           <d.icon className="h-4.5 w-4.5" />
                         </span>
                         <div className="min-w-0">
-                          <p className="text-[0.66rem] font-semibold uppercase tracking-[0.22em] text-ivory/45">{d.label}</p>
+                          <p className="text-[0.66rem] font-semibold uppercase tracking-[0.22em] text-cream/45">{d.label}</p>
                           {d.href ? (
-                            <a href={d.href} {...(d.external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="mt-1 block break-words leading-relaxed text-ivory/90 transition hover:text-brass-300">
+                            <a href={d.href} {...(d.external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="mt-1 block break-words leading-relaxed text-cream/90 transition hover:text-gold-300">
                               {d.value}
                             </a>
                           ) : (
-                            <p className="mt-1 leading-relaxed text-ivory/90">{d.value}</p>
+                            <p className="mt-1 leading-relaxed text-cream/90">{d.value}</p>
                           )}
                         </div>
                       </li>
                     ))}
                   </ul>
                   <div className="mt-10 flex flex-wrap gap-3">
-                    <a href={whatsappLink("Hello, I would like to book a consultation.")} target="_blank" rel="noopener noreferrer" className="btn-brass">
+                    <a href={whatsappLink("Hello, I would like to book a consultation.")} target="_blank" rel="noopener noreferrer" className="btn-gold">
                       <WhatsApp className="h-4 w-4" /> Message on WhatsApp
                     </a>
                     {firm.linkedin ? (
@@ -79,7 +79,7 @@ export default function ContactPage() {
                 />
               </div>
             </div>
-            <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(firm.mapQuery)}`} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-brass-600 hover:underline">
+            <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(firm.mapQuery)}`} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-gold-700 hover:underline">
               Open in Google Maps <ArrowUpRight className="h-4 w-4" />
             </a>
           </div>
@@ -88,7 +88,7 @@ export default function ContactPage() {
           <div className="lg:col-span-7">
             <div className="card p-8 sm:p-12" data-reveal>
               <p className="eyebrow">Inquiry form</p>
-              <h2 className="display mt-5 text-4xl text-ink-900 sm:text-5xl">Tell us about your matter</h2>
+              <h2 className="display mt-5 text-4xl text-forest-900 sm:text-5xl">Tell us about your matter</h2>
               <p className="mb-10 mt-4 leading-relaxed text-stone-text">All fields marked * are required. Please include the authority involved and any deadlines you are facing.</p>
               <InquiryForm source="/contact" />
             </div>
@@ -99,7 +99,7 @@ export default function ContactPage() {
       <section className="bg-parchment py-24 sm:py-28">
         <div className="container-x grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionHeading eyebrow="Before you contact us" title={<>Common <em className="text-brass-600">questions</em></>} />
+            <SectionHeading eyebrow="Before you contact us" title={<>Common <em className="text-gold-700">questions</em></>} />
           </div>
           <div className="lg:col-span-8">
             <FaqList />
